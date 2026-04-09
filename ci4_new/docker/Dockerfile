@@ -23,7 +23,7 @@ RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
 WORKDIR /var/www/html
 
 # Copy full project into container
-COPY .. /var/www/html
+COPY . /var/www/html
 
 ENV APACHE_DOCUMENT_ROOT /var/www/html/public
 
