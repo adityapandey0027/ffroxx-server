@@ -1,0 +1,47 @@
+/*
+	===============================
+			@Import	Function
+	===============================
+*/
+/*
+	===============================
+			@Import	Mixins
+	===============================
+*/
+table td.details-control:before {
+  height: 1em;
+  width: 1em;
+  margin-top: -9px;
+  display: inline-block;
+  color: white;
+  border: 0.15em solid white;
+  border-radius: 1em;
+  box-shadow: 0 0 0.2em #444;
+  box-sizing: content-box;
+  text-align: center;
+  text-indent: 0 !important;
+  font-family: "Courier New",Courier,monospace;
+  line-height: 1em;
+  content: "+";
+  background-color: #31b131;
+}
+div#load_screen {
+  background: #ecefff;
+  opacity: 1;
+  position: fixed;
+  z-index: 999999;
+  top: 0px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%; }
+  div#load_screen .loader {
+    display: flex;
+    justify-content: center;
+    height: 100vh; }
+  div#load_screen .loader-content {
+    right: 0;
+    align-self: center; }
+
+.spinner-grow {
+  color: #304aca; }
