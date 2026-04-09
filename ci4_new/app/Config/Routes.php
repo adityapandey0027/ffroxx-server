@@ -146,5 +146,21 @@ $routes->group('api', function ($routes) {
 $routes->get('notification-worker/process', 'NotificationWorkerWeb::process');
 $routes->get('notification-worker/status', 'NotificationWorkerWeb::status');
 
-$routes->setAutoRoute(true);
+$routes->setAutoRoute(false);
 
+$routes->set404Override(function () {
+    $uri = service('uri')->getPath();
+
+    // If API → return JSON
+    if (strpos($uri, 'api') === 0) {
+        return service('response')
+            ->setStatusCode(404)
+            ->setJSON([
+                'status' => 404,
+                'message' => 'API route not found'
+            ]);
+    }
+
+    // Otherwise → redirect to admin login
+    return redirect()->to('/admin-portal-xyz/login');
+});
